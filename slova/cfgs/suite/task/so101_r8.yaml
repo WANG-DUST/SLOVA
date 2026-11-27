@@ -1,0 +1,17 @@
+defaults:
+  - _self_
+
+suite: 'so101_r8_30hz_clip'
+scenes:
+  - so101
+
+tasks:
+  - so101:
+    - 'r8_t01_sponge_bowl'
+    - 'r8_t02_sponge_basket'
+    - 'r8_t03_paste_bowl'
+    - 'r8_t04_paste_basket'
+    - 'r8_t05_wash_bowl'
+    - 'r8_t06_wash_basket'
+    - 'r8_t07_lbowl_on_rbowl'
+    - 'r8_t08_rbowl_on_lbowl'

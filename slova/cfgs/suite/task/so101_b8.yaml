@@ -1,0 +1,17 @@
+defaults:
+  - _self_
+
+suite: 'so101_b8_30hz_clip'
+scenes:
+  - so101
+
+tasks:
+  - so101:
+    - 'b8_t01_sponge_bowl'
+    - 'b8_t02_sponge_basket'
+    - 'b8_t03_paste_bowl'
+    - 'b8_t04_paste_basket'
+    - 'b8_t05_washp_bowl'
+    - 'b8_t06_washp_basket'
+    - 'b8_t07_washs_bowl'
+    - 'b8_t08_washs_basket'

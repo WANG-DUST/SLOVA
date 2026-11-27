@@ -1,0 +1,60 @@
+defaults:
+  - _self_
+  - agent: slova
+  - suite: libero
+  - dataloader: libero
+  - override hydra/launcher: submitit_local
+
+root_dir: /path/to/data_root
+
+seed: 3
+device: cuda
+save_video: true
+save_train_video: false
+use_tb: true
+use_wandb: false
+wandb_project: slova
+
+batch_size: 384
+num_workers: 6
+
+obs_type: "pixels"
+num_demos_per_task: 50
+encoder_type: 'resnet'
+policy_type: 'gpt'
+policy_head: deterministic
+use_proprio: true
+use_language: true
+use_actions: false
+prompt: text
+eval: false
+experiment: train
+experiment_label: ${policy_head}
+
+align_coef: 1.0
+align_temp: 0.07
+align_action_enc: vqvae
+align_vqvae_ckpt: null
+
+attn_mask: block_causal
+
+language_dim: 512
+
+temporal_agg: true
+num_queries: 10
+
+expert_dataset: ${dataloader.bc_dataset}
+
+load_bc: false
+bc_weight: null
+
+hydra:
+  run:
+    dir: ./exp_local/${now:%Y.%m.%d}_${experiment}/${experiment_label}/${now:%H%M%S}_hidden_dim_${suite.hidden_dim}
+  sweep:
+    dir: ./exp_local/${now:%Y.%m.%d}/${now:%H%M%S}
+    subdir: ${hydra.job.num}
+  launcher:
+    tasks_per_node: 1
+    nodes: 1
+    submitit_folder: ./exp_local/${now:%Y.%m.%d}/${now:%H%M%S}_${experiment}/.slurm
